@@ -17,7 +17,7 @@ func main() {
 
 	var v [][]string
 
-	for i := 0; i < len(lines); {
+	for i, _ := range lines {
 		line := lines[i]
 		var arr []string
 
