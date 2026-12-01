@@ -23,19 +23,18 @@ func main() {
 
 		for line == lines[i] {
 			arr = append(arr, line)
+			i++
 
-			if i == len(lines)-1 {
-				i++
+			if i == len(lines) {
 				break
 			}
-			i++
 		}
 
 		v = append(v, arr)
 	}
 
 	sort.Slice(v, func(i, j int) bool {
-		return len(v[i]) < len(v[j])
+		return len(v[i]) > len(v[j])
 	})
 
 	res := 1
