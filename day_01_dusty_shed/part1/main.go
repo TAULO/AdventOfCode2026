@@ -19,19 +19,18 @@ func main() {
 
 	for i := 0; i < len(lines); {
 		line := lines[i]
-		var arr []string
+		var slice []string
 
 		for line == lines[i] {
-			arr = append(arr, line)
+			slice = append(slice, line)
+			i++
 
-			if i == len(lines)-1 {
-				i++
+			if i == len(lines) {
 				break
 			}
-			i++
 		}
 
-		v = append(v, arr)
+		v = append(v, slice)
 	}
 
 	sort.Slice(v, func(i, j int) bool {
@@ -39,8 +38,8 @@ func main() {
 	})
 
 	res := 1
-	for _, arr := range v[:3] {
-		i, err := strconv.Atoi(arr[0])
+	for _, slice := range v[:3] {
+		i, err := strconv.Atoi(slice[0])
 
 		if err != nil {
 			panic(err)
