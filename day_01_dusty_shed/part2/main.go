@@ -34,7 +34,7 @@ func main() {
 	}
 
 	sort.Slice(v, func(i, j int) bool {
-		return len(v[i]) > len(v[j])
+		return len(v[i]) < len(v[j])
 	})
 
 	res := 1
