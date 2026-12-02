@@ -21,26 +21,25 @@ func main() {
 
 func countTotalDistance(waypoint []string, program []string) int {
 	programCounter := 0
-	distance := 0
-	i := 1
+	totalDistance := 0
+	position := 0
 
 	for programCounter < len(program) {
-		if i >= len(waypoint) {
-			i = 0
+		char := program[programCounter]
+
+		for step := 1; step < len(waypoint)-1; step++ {
+			nextPosition := (position + step) % len(waypoint)
+
+			if waypoint[nextPosition] == char {
+				totalDistance += step
+				programCounter++
+				position = nextPosition
+				break
+			}
 		}
-
-		char := waypoint[i]
-		nextWaypoint := program[programCounter]
-
-		if char == nextWaypoint {
-			programCounter++
-		}
-
-		i++
-		distance++
 	}
 
-	return distance
+	return totalDistance
 }
 
 // find starting pos (r)
