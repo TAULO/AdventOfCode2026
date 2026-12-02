@@ -25,8 +25,6 @@ func calculateLongestDistance(waypoint string, program string) int {
 		remaining[string(program[i])]++
 	}
 
-	fmt.Println(program, remaining)
-
 	position := 0
 	totalDistance := 0
 
