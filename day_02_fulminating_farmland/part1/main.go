@@ -22,7 +22,7 @@ func main() {
 func countTotalDistance(waypoint []string, program []string) int {
 	programCounter := 0
 	distance := 0
-	i := 0
+	i := 1
 
 	for programCounter < len(program) {
 		if i >= len(waypoint) {
@@ -40,7 +40,7 @@ func countTotalDistance(waypoint []string, program []string) int {
 		distance++
 	}
 
-	return distance - 1
+	return distance
 }
 
 // find starting pos (r)
