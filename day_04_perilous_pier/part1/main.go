@@ -41,6 +41,7 @@ func shortestInstructions(line string) int {
 				slots[instructionPosition] = barcode
 			} else if slots[instructionPosition] != barcode {
 				valid = false
+				break
 			}
 		}
 
