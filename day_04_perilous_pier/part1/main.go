@@ -30,8 +30,6 @@ func shortestInstructions(line string) int {
 		slots := make([]rune, instructionLen)
 		valid := true
 
-		fmt.Println(slots)
-
 		for barcodePos, barcode := range line {
 			if barcode == '?' {
 				continue
